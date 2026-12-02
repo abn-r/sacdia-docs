@@ -7,7 +7,7 @@ module: api
 status: published
 owners:
   - "Auto-generated"
-lastReviewedAt: 2026-10-30
+lastReviewedAt: 2026-12-02
 generated: true
 ---
 
@@ -25,26 +25,26 @@ generated: true
 | Metrica | Valor |
 | --- | --- |
 | API version | `2.2.0` |
-| Total endpoints | **938** |
-| Autenticados (Bearer) | 898 |
-| Tags / modulos | 116 |
-| Generado | 2026-10-30 |
+| Total endpoints | **966** |
+| Autenticados (Bearer) | 924 |
+| Tags / modulos | 118 |
+| Generado | 2026-12-02 |
 | Spec fuente | `sacdia-backend/sacdia-api-spec.json` |
 
 > Esta pagina se regenera desde el OpenAPI spec del backend. Si ves drift contra el codigo, regenera con `pnpm sync:endpoints`. La autoridad final es `SwaggerModule.createDocument` corriendo sobre el codigo NestJS.
 
 ## Indice de modulos
 
-- [auth](#auth) — 21 endpoints
-- [users](#users) — 15 endpoints
+- [auth](#auth) — 22 endpoints
+- [users](#users) — 14 endpoints
 - [admin](#admin) — 4 endpoints
-- [clubs](#clubs) — 21 endpoints
+- [clubs](#clubs) — 23 endpoints
 - [Achievements](#achievements) — 4 endpoints
 - [activities](#activities) — 16 endpoints
 - [Admin - Achievements](#admin-achievements) — 12 endpoints
 - [Admin - Certifications](#admin-certifications) — 10 endpoints
 - [Admin - Honors Requirements](#admin-honors-requirements) — 7 endpoints
-- [Admin - Phase E Catalogs (i18n)](#admin-phase-e-catalogs-i18n-) — 36 endpoints
+- [Admin - Phase E Catalogs (i18n)](#admin-phase-e-catalogs-i18n-) — 37 endpoints
 - [admin-audit-logs](#admin-audit-logs) — 2 endpoints
 - [admin-auth](#admin-auth) — 6 endpoints
 - [admin-camporee-event-types](#admin-camporee-event-types) — 4 endpoints
@@ -55,18 +55,19 @@ generated: true
 - [admin-honor-instructor-proposals](#admin-honor-instructor-proposals) — 3 endpoints
 - [admin-notifications](#admin-notifications) — 3 endpoints
 - [admin-reference](#admin-reference) — 38 endpoints
+- [admin-role-requirements](#admin-role-requirements) — 2 endpoints
 - [admin-support](#admin-support) — 3 endpoints
-- [admin-users](#admin-users) — 10 endpoints
+- [admin-users](#admin-users) — 11 endpoints
 - [analytics](#analytics) — 8 endpoints
-- [Annual Evidence Folders](#annual-evidence-folders) — 14 endpoints
-- [Annual Evidence Folders - Evaluation](#annual-evidence-folders-evaluation) — 5 endpoints
+- [Annual Evidence Folders](#annual-evidence-folders) — 13 endpoints
+- [Annual Evidence Folders - Evaluation](#annual-evidence-folders-evaluation) — 6 endpoints
 - [Annual Evidence Folders - Rankings](#annual-evidence-folders-rankings) — 4 endpoints
 - [Annual Evidence Folders - Templates](#annual-evidence-folders-templates) — 9 endpoints
 - [Annual Ranking Configs](#annual-ranking-configs) — 4 endpoints
 - [Annual Ranking Progress](#annual-ranking-progress) — 1 endpoints
-- [Annual Rankings](#annual-rankings) — 1 endpoints
+- [Annual Rankings](#annual-rankings) — 2 endpoints
 - [annual-membership](#annual-membership) — 3 endpoints
-- [annual-reports](#annual-reports) — 10 endpoints
+- [annual-reports](#annual-reports) — 8 endpoints
 - [App](#app) — 1 endpoints
 - [Award Categories](#award-categories) — 5 endpoints
 - [camporee order offerings](#camporee-order-offerings) — 6 endpoints
@@ -75,36 +76,36 @@ generated: true
 - [camporee supplies](#camporee-supplies) — 29 endpoints
 - [camporee-club-registration](#camporee-club-registration) — 4 endpoints
 - [camporee-event-templates](#camporee-event-templates) — 5 endpoints
-- [camporee-events](#camporee-events) — 16 endpoints
-- [camporee-scoring](#camporee-scoring) — 20 endpoints
+- [camporee-events](#camporee-events) — 19 endpoints
+- [camporee-scoring](#camporee-scoring) — 22 endpoints
 - [camporee-staff](#camporee-staff) — 8 endpoints
 - [camporee-venues](#camporee-venues) — 9 endpoints
 - [camporees](#camporees) — 46 endpoints
 - [catalogs](#catalogs) — 16 endpoints
 - [certificate-bulk-imports](#certificate-bulk-imports) — 15 endpoints
 - [certificate-import-institutional-requests](#certificate-import-institutional-requests) — 3 endpoints
-- [certifications](#certifications) — 14 endpoints
+- [certifications](#certifications) — 15 endpoints
 - [certifications - closeout](#certifications-closeout) — 8 endpoints
 - [certifications - review](#certifications-review) — 5 endpoints
 - [class-counselor-assignments](#class-counselor-assignments) — 4 endpoints
 - [class-progress-scope](#class-progress-scope) — 2 endpoints
-- [class-thresholds](#class-thresholds) — 2 endpoints
 - [classes](#classes) — 4 endpoints
 - [club-enrollments](#club-enrollments) — 7 endpoints
 - [club-roles](#club-roles) — 2 endpoints
 - [coordination](#coordination) — 2 endpoints
-- [dashboard](#dashboard) — 1 endpoints
+- [dashboard](#dashboard) — 2 endpoints
 - [data-export](#data-export) — 3 endpoints
 - [emergency-contacts](#emergency-contacts) — 5 endpoints
 - [evidence-review](#evidence-review) — 7 endpoints
 - [FCM Tokens](#fcm-tokens) — 5 endpoints
 - [field payment orders](#field-payment-orders) — 15 endpoints
-- [finances](#finances) — 9 endpoints
-- [guardianships](#guardianships) — 24 endpoints
+- [finances](#finances) — 13 endpoints
+- [guardianships](#guardianships) — 29 endpoints
 - [health](#health) — 2 endpoints
 - [honors](#honors) — 5 endpoints
 - [instructors](#instructors) — 1 endpoints
 - [insurance](#insurance) — 11 endpoints
+- [insurance coverage](#insurance-coverage) — 2 endpoints
 - [insurance purchases](#insurance-purchases) — 7 endpoints
 - [insurance reassignments](#insurance-reassignments) — 4 endpoints
 - [inventory](#inventory) — 8 endpoints
@@ -113,7 +114,6 @@ generated: true
 - [investiture-requests](#investiture-requests) — 12 endpoints
 - [investiture-windows](#investiture-windows) — 2 endpoints
 - [legal](#legal) — 3 endpoints
-- [legal-representatives](#legal-representatives) — 1 endpoints
 - [Materials — Catalog](#materials-catalog) — 4 endpoints
 - [Materials — Categories (admin)](#materials-categories-admin-) — 4 endpoints
 - [Materials — Config](#materials-config) — 4 endpoints
@@ -130,10 +130,10 @@ generated: true
 - [payment obligations](#payment-obligations) — 1 endpoints
 - [post-registration](#post-registration) — 8 endpoints
 - [qr](#qr) — 6 endpoints
-- [quarterly-reports](#quarterly-reports) — 10 endpoints
+- [quarterly-reports](#quarterly-reports) — 8 endpoints
 - [Ranking Tiers](#ranking-tiers) — 2 endpoints
 - [Ranking Weights](#ranking-weights) — 5 endpoints
-- [rbac](#rbac) — 19 endpoints
+- [rbac](#rbac) — 20 endpoints
 - [rbac-bootstrap](#rbac-bootstrap) — 1 endpoints
 - [reports](#reports) — 1 endpoints
 - [requests](#requests) — 8 endpoints
@@ -142,6 +142,8 @@ generated: true
 - [Resources (App)](#resources-app-) — 3 endpoints
 - [scoring-categories](#scoring-categories) — 12 endpoints
 - [Section Rankings](#section-rankings) — 2 endpoints
+- [service-credentials](#service-credentials) — 8 endpoints
+- [supervision](#supervision) — 1 endpoints
 - [support](#support) — 1 endpoints
 - [system-config](#system-config) — 3 endpoints
 - [units](#units) — 11 endpoints
@@ -156,6 +158,7 @@ generated: true
 ## auth
 
 - 🔓 `POST /api/v1/auth/device/pair` — Link a child's phone with the QR token
+- 🔓 `POST /api/v1/auth/invitation/accept` — Aceptar invitación de administrador
 - 🔓 `POST /api/v1/auth/login` — Iniciar sesión
 - 🔓 `POST /api/v1/auth/logout` — Cerrar sesión
 - 🔒 `GET /api/v1/auth/me` — Obtener perfil del usuario autenticado
@@ -195,7 +198,6 @@ generated: true
 - 🔒 `DELETE /api/v1/users/{userId}/medicines/{medicineId}` — Eliminar medicamento del usuario (borrado lógico)
 - 🔒 `POST /api/v1/users/{userId}/profile-picture` — Subir foto de perfil
 - 🔒 `DELETE /api/v1/users/{userId}/profile-picture` — Eliminar foto de perfil
-- 🔒 `GET /api/v1/users/{userId}/requires-legal-representative` **(deprecated)** — Verificar si el usuario requiere representante legal
 
 ---
 
@@ -210,7 +212,7 @@ generated: true
 
 ## clubs
 
-- 🔒 `GET /api/v1/clubs` `?localFieldId?&districtId?&churchId?&active?&page?&limit?` — Listar clubs
+- 🔒 `GET /api/v1/clubs` `?localFieldId?&districtId?&churchId?&active?&search?&page?&limit?` — Listar clubs
 - 🔒 `POST /api/v1/clubs` — Crear nuevo club
 - 🔒 `GET /api/v1/clubs/{clubId}` — Obtener club por ID
 - 🔒 `PATCH /api/v1/clubs/{clubId}` — Actualizar club (dirección o secretaría de la sección activa)
@@ -230,6 +232,8 @@ generated: true
 - 🔒 `POST /api/v1/clubs/{clubId}/sections/{sectionId}/director-succession` — Sucesión anual de director de sección
 - 🔒 `GET /api/v1/clubs/{clubId}/sections/{sectionId}/members` — Listar miembros de la sección
 - 🔒 `GET /api/v1/clubs/{clubId}/sections/{sectionId}/members/{userId}/assignable-roles` — Roles asignables a un usuario en la sección
+- 🔒 `GET /api/v1/clubs/{clubId}/sections/{sectionId}/role-candidates` `?search?&filter?&page?&limit?` — Candidatos Guía Mayor para roles de servicio de la sección
+- 🔒 `GET /api/v1/clubs/{clubId}/sections/{sectionId}/role-candidates/{userId}` — Detalle de un candidato Guía Mayor
 - 🔒 `POST /api/v1/clubs/{clubId}/sections/{sectionId}/roles` — Asignar rol a un miembro (requiere director, deputy director o secretary)
 
 ---
@@ -250,7 +254,7 @@ generated: true
 - 🔒 `DELETE /api/v1/activities/{activityId}` — Desactivar actividad
 - 🔒 `GET /api/v1/activities/{activityId}/attendance` — Obtener asistencia
 - 🔒 `POST /api/v1/activities/{activityId}/attendance` — Registrar asistencia
-- 🔒 `GET /api/v1/activities/{activityId}/attendance-roster` — Miembros de la sección para confirmar asistencia virtual
+- 🔒 `GET /api/v1/activities/{activityId}/attendance-roster` — Miembros de la sección para confirmar asistencia
 - 🔒 `POST /api/v1/activities/{activityId}/image` — Subir imagen de actividad
 - 🔒 `GET /api/v1/activities/{activityId}/rsvp` — Intención de asistencia del usuario actual
 - 🔒 `PUT /api/v1/activities/{activityId}/rsvp` — Marcar si el usuario hará lo posible por asistir
@@ -337,6 +341,7 @@ generated: true
 - 🔒 `POST /api/v1/admin/honors-catalog` — Create an honor with optional translations
 - 🔒 `PATCH /api/v1/admin/honors-catalog/{id}` — Update an honor and upsert/delete translations
 - 🔒 `DELETE /api/v1/admin/honors-catalog/{id}` — Soft-delete an honor (active = false)
+- 🔒 `POST /api/v1/admin/honors-catalog/assets` `?kind` — Upload an honor image or material PDF
 - 🔒 `GET /api/v1/admin/inventory-categories` — List all inventory categories with their full translations (admin editor)
 - 🔒 `POST /api/v1/admin/inventory-categories` — Create an inventory category with optional translations
 - 🔒 `PATCH /api/v1/admin/inventory-categories/{id}` — Update an inventory category and upsert/delete translations
@@ -426,16 +431,16 @@ generated: true
 - 🔒 `DELETE /api/v1/admin/districts/{districtId}` — Soft delete district
 - 🔒 `GET /api/v1/admin/divisions` — List institutional divisions for admin management
 - 🔒 `POST /api/v1/admin/divisions` — Create institutional division
-- 🔒 `PATCH /api/v1/admin/divisions/{divisionId}` — Update institutional division
-- 🔒 `DELETE /api/v1/admin/divisions/{divisionId}` — Soft delete institutional division
+- 🔒 `PATCH /api/v1/admin/divisions/{id}` — Update institutional division
+- 🔒 `DELETE /api/v1/admin/divisions/{id}` — Soft delete institutional division
 - 🔒 `GET /api/v1/admin/local-fields` `?unionId?` — List local fields for admin management
 - 🔒 `POST /api/v1/admin/local-fields` — Create local field
-- 🔒 `PATCH /api/v1/admin/local-fields/{localFieldId}` — Update local field
-- 🔒 `DELETE /api/v1/admin/local-fields/{localFieldId}` — Soft delete local field
+- 🔒 `PATCH /api/v1/admin/local-fields/{id}` — Update local field
+- 🔒 `DELETE /api/v1/admin/local-fields/{id}` — Soft delete local field
 - 🔒 `GET /api/v1/admin/unions` `?countryId?&divisionId?` — List unions for admin management
 - 🔒 `POST /api/v1/admin/unions` — Create union
-- 🔒 `PATCH /api/v1/admin/unions/{unionId}` — Update union
-- 🔒 `DELETE /api/v1/admin/unions/{unionId}` — Soft delete union
+- 🔒 `PATCH /api/v1/admin/unions/{id}` — Update union
+- 🔒 `DELETE /api/v1/admin/unions/{id}` — Soft delete union
 
 ---
 
@@ -498,6 +503,13 @@ generated: true
 
 ---
 
+## admin-role-requirements
+
+- 🔒 `GET /api/v1/admin/role-requirements` — Requisitos por cargo (modo, vigencia, equivalencia)
+- 🔒 `PATCH /api/v1/admin/role-requirements/{id}` — Cambiar modo, fecha de vigencia o certificación equivalente
+
+---
+
 ## admin-support
 
 - 🔒 `GET /api/v1/admin/support/reports` `?status?&category?&userId?&search?&page?&limit?` — Listar reportes de soporte
@@ -514,6 +526,7 @@ generated: true
 - 🔒 `PATCH /api/v1/admin/users/{userId}` — Update user administrative fields
 - 🔒 `PATCH /api/v1/admin/users/{userId}/approval` — Approve or reject a user
 - 🔒 `GET /api/v1/admin/users/{userId}/guardianships/{guardianshipId}/consent-evidence` — URL firmada (15 min) de la ficha de consentimiento firmada de un menor
+- 🔒 `POST /api/v1/admin/users/{userId}/invitation` — Reenviar la invitación de administrador (token de 7 días)
 - 🔒 `POST /api/v1/admin/users/{userId}/linked-devices/{deviceId}/revoke` — Revocar un dispositivo vinculado de un menor
 - 🔒 `POST /api/v1/admin/users/{userId}/supervised-login/disable` — Desactivar el acceso propio (supervised login) de un menor
 - 🔒 `POST /api/v1/admin/users/bulk` — Carga masiva de usuarios desde archivo .xlsx o .csv
@@ -537,10 +550,9 @@ generated: true
 ## Annual Evidence Folders
 
 - 🔒 `GET /api/v1/annual-folders/{folderId}` — Get annual evidence folder with sections and evidences
-- 🔒 `POST /api/v1/annual-folders/{folderId}/close` — Close folder (field-level action)
-- 🔒 `POST /api/v1/annual-folders/{folderId}/sections/{sectionId}/evidences` — Upload evidence to a folder section
-- 🔒 `GET /api/v1/annual-folders/{folderId}/sections/{sectionId}/status` — Get the current status of a single section within an annual evidence folder
-- 🔒 `POST /api/v1/annual-folders/{folderId}/sections/{sectionId}/submit` — Submit a single section of an annual evidence folder
+- 🔒 `POST /api/v1/annual-folders/{folderId}/sections/{templateSectionId}/evidences` — Upload evidence to a folder section
+- 🔒 `GET /api/v1/annual-folders/{folderId}/sections/{templateSectionId}/status` — Get the current status of a single section within an annual evidence folder
+- 🔒 `POST /api/v1/annual-folders/{folderId}/sections/{templateSectionId}/submit` — Submit a single section of an annual evidence folder
 - 🔒 `POST /api/v1/annual-folders/{folderId}/submit` — Submit entire folder for review (director/secretariat only)
 - 🔒 `GET /api/v1/annual-folders/by-enrollment/{enrollmentId}` — Get annual evidence folder by enrollment ID
 - 🔒 `POST /api/v1/annual-folders/enrollments/{enrollmentId}` — Create annual evidence folder for a club enrollment
@@ -555,10 +567,11 @@ generated: true
 
 ## Annual Evidence Folders - Evaluation
 
+- 🔒 `POST /api/v1/annual-folders/{folderId}/close` — Close folder (field-level action)
 - 🔒 `GET /api/v1/annual-folders/{folderId}/evaluations` — Get all section evaluations for a folder
-- 🔒 `POST /api/v1/annual-folders/{folderId}/sections/{sectionId}/confirm-union` — Union actor confirms or overrides a pre-approved section
-- 🔒 `POST /api/v1/annual-folders/{folderId}/sections/{sectionId}/evaluate` — Evaluate a section of an annual evidence folder
-- 🔒 `POST /api/v1/annual-folders/{folderId}/sections/{sectionId}/reopen` — Reopen a section for re-evaluation (removes existing evaluation)
+- 🔒 `POST /api/v1/annual-folders/{folderId}/sections/{templateSectionId}/confirm-union` — Union actor confirms or overrides a pre-approved section
+- 🔒 `POST /api/v1/annual-folders/{folderId}/sections/{templateSectionId}/evaluate` — Evaluate a section of an annual evidence folder
+- 🔒 `POST /api/v1/annual-folders/{folderId}/sections/{templateSectionId}/reopen` — Reopen a section for re-evaluation (removes existing evaluation)
 - 🔒 `PATCH /api/v1/annual-folders/evidences/{evidenceId}/reviewer-note` — Set or clear a reviewer note on a specific evidence file
 
 ---
@@ -581,8 +594,8 @@ generated: true
 - 🔒 `DELETE /api/v1/annual-folders/templates/{templateId}` — Delete a draft annual folder template
 - 🔒 `POST /api/v1/annual-folders/templates/{templateId}/copy` — Copy an annual folder template as a draft
 - 🔒 `POST /api/v1/annual-folders/templates/{templateId}/sections` — Add section to template
-- 🔒 `PATCH /api/v1/annual-folders/templates/sections/{sectionId}` — Update template section
-- 🔒 `DELETE /api/v1/annual-folders/templates/sections/{sectionId}` — Remove template section
+- 🔒 `PATCH /api/v1/annual-folders/templates/sections/{templateSectionId}` — Update template section
+- 🔒 `DELETE /api/v1/annual-folders/templates/sections/{templateSectionId}` — Remove template section
 
 ---
 
@@ -604,6 +617,7 @@ generated: true
 ## Annual Rankings
 
 - 🔒 `GET /api/v1/annual-rankings` `?local_field_id&club_type_id&year_id` — List annual club rankings for administration
+- 🔒 `GET /api/v1/annual-rankings/territory-summary` `?year_id?&union_id?` — Annual progress summary per child territory
 
 ---
 
@@ -619,11 +633,9 @@ generated: true
 
 - 🔒 `GET /api/v1/admin/annual-reports` `?divisionId?&unionId?&localFieldId?&clubId?&ecclesiasticalYearId?&status?&page?&limit?` — Listar informes anuales (admin)
 - 🔒 `GET /api/v1/admin/annual-reports/{id}` — Obtener informe anual por ID (admin)
-- 🔒 `PATCH /api/v1/admin/annual-reports/{id}` — Actualizar datos manuales del informe anual (admin)
-- 🔒 `POST /api/v1/admin/annual-reports/{id}/finalize` — Finalizar informe anual (admin)
 - 🔒 `GET /api/v1/admin/annual-reports/{id}/pdf` — Descargar PDF del informe anual (admin). Nombre: informe-anual-{club}-{tipo}-{año}.pdf
-- 🔒 `POST /api/v1/admin/annual-reports/{id}/regenerate` — Regenerar datos calculados del informe anual (admin)
-- 🔒 `POST /api/v1/admin/annual-reports/generate` — Generar el informe anual de un club y año eclesiástico (admin). Crea el borrador si no existe y recalcula los datos si sigue en borrador; uno finalizado se devuelve sin cambios
+- 🔒 `POST /api/v1/admin/annual-reports/{id}/regenerate` — Recalcular el informe (admin global: super-admin y admin). Funciona también sobre uno finalizado y conserva su estado
+- 🔒 `POST /api/v1/admin/annual-reports/generate` — Generar el informe anual de un club y año eclesiástico (admin). Crea el informe si no existe; en borrador se recalcula en vivo, y si el periodo ya pasó la gracia se crea congelado (finalizado). Uno finalizado se devuelve sin cambios
 - 🔒 `GET /api/v1/clubs/{clubId}/annual-reports` — Listar informes anuales de un club (usuario)
 - 🔒 `GET /api/v1/clubs/{clubId}/annual-reports/{id}` — Obtener informe anual por ID (usuario)
 - 🔒 `GET /api/v1/clubs/{clubId}/annual-reports/{id}/pdf` — Descargar PDF del informe anual (usuario). Nombre: informe-anual-{club}-{tipo}-{año}.pdf
@@ -746,6 +758,9 @@ generated: true
 - 🔒 `GET /api/v1/camporee-events/{eventId}` — Get a camporee event instance by ID
 - 🔒 `PATCH /api/v1/camporee-events/{eventId}` — Update a camporee event instance (overrides)
 - 🔒 `DELETE /api/v1/camporee-events/{eventId}` — Soft delete a camporee event instance
+- 🔒 `GET /api/v1/camporee-events/{eventId}/attachments` — List attachments (images/PDFs) of a camporee event
+- 🔒 `POST /api/v1/camporee-events/{eventId}/attachments` — Upload an attachment (JPG, PNG, WebP or PDF, max 10MB) to a camporee event
+- 🔒 `DELETE /api/v1/camporee-events/{eventId}/attachments/{attachmentId}` — Soft delete an attachment of a camporee event
 - 🔒 `PATCH /api/v1/camporee-events/{eventId}/reorder` — Update display_order of a camporee event instance
 - 🔒 `PUT /api/v1/camporee-events/{eventId}/schedule-blocks` — Replace optional schedule blocks and club-section assignments for a camporee event
 - 🔒 `GET /api/v1/camporee-events/{eventId}/staff-assignments` — List staff assignments for a camporee event
@@ -779,10 +794,12 @@ generated: true
 - 🔒 `GET /api/v1/local-camporees/{camporeeId}/judges` — CamporeeScoringController_listLocalJudges_v1
 - 🔒 `POST /api/v1/local-camporees/{camporeeId}/judges` — CamporeeScoringController_addLocalJudge_v1
 - 🔒 `GET /api/v1/local-camporees/{camporeeId}/leaderboard` — CamporeeScoringController_getLocalLeaderboard_v1
+- 🔒 `GET /api/v1/local-camporees/{camporeeId}/score-breakdown` — Points per section and event with judge comments, filtered by role
 - 🔒 `GET /api/v1/union-camporees/{camporeeId}/judge-candidates` — CamporeeScoringController_listUnionJudgeCandidates_v1
 - 🔒 `GET /api/v1/union-camporees/{camporeeId}/judges` — CamporeeScoringController_listUnionJudges_v1
 - 🔒 `POST /api/v1/union-camporees/{camporeeId}/judges` — CamporeeScoringController_addUnionJudge_v1
 - 🔒 `GET /api/v1/union-camporees/{camporeeId}/leaderboard` — CamporeeScoringController_getUnionLeaderboard_v1
+- 🔒 `GET /api/v1/union-camporees/{camporeeId}/score-breakdown` — Points per section and event with judge comments, filtered by role
 
 ---
 
@@ -917,8 +934,10 @@ generated: true
 
 - 🔓 `GET /api/v1/certifications/certifications` `?page?&limit?` — Listar todas las certificaciones disponibles
 - 🔓 `GET /api/v1/certifications/certifications/{id}` — Obtener detalles de una certificación
+- 🔒 `GET /api/v1/certifications/certifications/{id}/enrollments` `?page?&limit?&search?&status?` — Listar inscritos de una certificación (admin)
 - 🔒 `DELETE /api/v1/certifications/users/{userId}/certification-enrollments/{enrollmentId}/evidences/{evidenceId}` — Eliminar una evidencia
 - 🔒 `GET /api/v1/certifications/users/{userId}/certification-enrollments/{enrollmentId}/requirements/{requirementId}` — Ver el estado de un requisito de la inscripción
+- 🔒 `GET /api/v1/certifications/users/{userId}/certification-enrollments/{enrollmentId}/requirements/{requirementId}/components/{componentId}/activity-options` — Listar actividades elegibles para un componente LINKED_ACTIVITY
 - 🔒 `PATCH /api/v1/certifications/users/{userId}/certification-enrollments/{enrollmentId}/requirements/{requirementId}/draft` — Guardar borrador de un requisito
 - 🔒 `POST /api/v1/certifications/users/{userId}/certification-enrollments/{enrollmentId}/requirements/{requirementId}/evidences/confirm` — Confirmar que la evidencia fue subida a R2
 - 🔒 `POST /api/v1/certifications/users/{userId}/certification-enrollments/{enrollmentId}/requirements/{requirementId}/evidences/presign` — Solicitar URL firmada para subir evidencia de un requisito
@@ -927,7 +946,6 @@ generated: true
 - 🔒 `DELETE /api/v1/certifications/users/{userId}/certifications/{certificationId}` — Abandonar una certificación
 - 🔒 `GET /api/v1/certifications/users/{userId}/certifications/{certificationId}/eligibility` — Consultar elegibilidad configurable de un usuario
 - 🔒 `GET /api/v1/certifications/users/{userId}/certifications/{certificationId}/progress` — Ver progreso detallado de una certificación
-- 🔒 `PATCH /api/v1/certifications/users/{userId}/certifications/{certificationId}/progress` — Actualizar progreso de una sección
 - 🔒 `POST /api/v1/certifications/users/{userId}/certifications/enroll` — Inscribirse en una certificación
 
 ---
@@ -971,13 +989,6 @@ generated: true
 
 ---
 
-## class-thresholds
-
-- 🔒 `GET /api/v1/local-fields/{localFieldId}/class-thresholds/{ecclesiasticalYearId}` — Leer el porcentaje de clase del Campo para un año eclesiástico. Sin fila, el valor efectivo es 80.
-- 🔒 `PATCH /api/v1/local-fields/{localFieldId}/class-thresholds/{ecclesiasticalYearId}` — Guardar el porcentaje de clase. Director y asistente del Campo hasta el 30 de junio 23:59 en la zona del Campo. Después, solo super-admin, y solo dentro del año eclesiástico vigente.
-
----
-
 ## classes
 
 - 🔓 `GET /api/v1/classes` `?clubTypeId?&page?&limit?` — Listar clases
@@ -989,9 +1000,9 @@ generated: true
 
 ## club-enrollments
 
-- 🔒 `POST /api/v1/club-enrollments/{enrollmentId}/approve` — Aprobar inscripción anual del club
-- 🔒 `POST /api/v1/club-enrollments/{enrollmentId}/reject` — Rechazar inscripción anual del club
-- 🔒 `GET /api/v1/club-enrollments/validation/queue` `?search?&ecclesiastical_year_id?&local_field_id?&club_type_id?&page?&limit?&status?` — Listar inscripciones anuales pendientes de Campo Local
+- 🔒 `POST /api/v1/club-enrollments/{enrollmentId}/approve` — Aprobar inscripción anual de la sección
+- 🔒 `POST /api/v1/club-enrollments/{enrollmentId}/reject` — Rechazar inscripción anual de la sección
+- 🔒 `GET /api/v1/club-enrollments/validation/queue` `?status?&search?&ecclesiastical_year_id?&local_field_id?&club_type_id?&page?&limit?` — Cola de validación de inscripciones anuales en mi alcance
 - 🔒 `GET /api/v1/clubs/{clubId}/sections/{sectionId}/enrollments` `?year?` — Listar inscripciones de la sección
 - 🔒 `POST /api/v1/clubs/{clubId}/sections/{sectionId}/enrollments` — Crear inscripción anual
 - 🔒 `PATCH /api/v1/clubs/{clubId}/sections/{sectionId}/enrollments/{enrollmentId}` — Actualizar inscripción
@@ -1015,6 +1026,7 @@ generated: true
 
 ## dashboard
 
+- 🔒 `GET /api/v1/dashboard/pending` — Pendientes accionables del usuario en su sección activa
 - 🔒 `GET /api/v1/dashboard/summary` — Resumen del dashboard del usuario autenticado
 
 ---
@@ -1081,21 +1093,27 @@ generated: true
 
 ## finances
 
-- 🔒 `GET /api/v1/clubs/{clubId}/finances` `?year?&month?&clubTypeId?&categoryId?&page?&limit?` — Listar movimientos financieros del club
+- 🔒 `GET /api/v1/clubs/{clubId}/finances` `?year?&month?&clubTypeId?&categoryId?&club_section_id?&page?&limit?` — Listar movimientos financieros del club
 - 🔒 `POST /api/v1/clubs/{clubId}/finances` — Crear movimiento financiero
-- 🔒 `GET /api/v1/clubs/{clubId}/finances/summary` `?year?&month?` — Resumen financiero del club
+- 🔒 `GET /api/v1/clubs/{clubId}/finances/by-category` `?year&month?&club_section_id?` — Totales por categoría
+- 🔒 `GET /api/v1/clubs/{clubId}/finances/export` `?year&month?&club_section_id?&format?` — Exportar movimientos a Excel o PDF
+- 🔒 `GET /api/v1/clubs/{clubId}/finances/monthly` `?from?&to?&club_section_id?` — Serie mensual de ingresos, egresos y saldo
+- 🔒 `GET /api/v1/clubs/{clubId}/finances/summary` `?year?&month?&club_section_id?` — Resumen financiero del club
 - 🔒 `GET /api/v1/clubs/{clubId}/finances/transactions` `?page?&limit?&type?&search?&startDate?&endDate?&sortBy?&sortOrder?` — Listar todas las transacciones del club (paginadas)
 - 🔒 `GET /api/v1/finances/{financeId}` — Obtener movimiento por ID
 - 🔒 `PATCH /api/v1/finances/{financeId}` — Actualizar movimiento
 - 🔒 `DELETE /api/v1/finances/{financeId}` `?reason?` — Desactivar movimiento
 - 🔒 `POST /api/v1/finances/{financeId}/evidences` — Subir foto de evidencia de un movimiento financiero
 - 🔒 `GET /api/v1/finances/categories` `?type?` — Listar categorías financieras
+- 🔒 `GET /api/v1/finances/overview` `?local_field_id?&year?&month?&page?&limit?` — Vista consolidada de finanzas por club (campo local / unión / división)
 
 ---
 
 ## guardianships
 
+- 🔓 `POST /api/v1/auth/adult-claim/redeem` — A released adult without an account claims it with an access code
 - 🔒 `POST /api/v1/club-sections/{clubSectionId}/dependents` — Register a minor under club custody (director)
+- 🔒 `POST /api/v1/club-sections/{clubSectionId}/dependents/{userId}/adult-claim-codes` — Issue an access code for a released adult without an account (14 days)
 - 🔒 `POST /api/v1/club-sections/{clubSectionId}/dependents/{userId}/claim-codes` — Issue a claim code for a custodial dependent (7 days)
 - 🔒 `POST /api/v1/guardianships/{guardianshipId}/revoke` — Leave a guardianship, or remove a secondary guardian (primary)
 - 🔒 `POST /api/v1/guardianships/link-codes/redeem` — Redeem a link code and become a guardian of the minor
@@ -1115,9 +1133,12 @@ generated: true
 - 🔒 `POST /api/v1/guardianships/me/dependents/{dependentId}/supervised-login/disable` — Disable the minor's own login (reversible while a minor)
 - 🔒 `POST /api/v1/guardianships/me/dependents/{dependentId}/supervised-login/password` — Reset the minor's password
 - 🔒 `POST /api/v1/guardianships/me/dependents/{dependentId}/supervised-login/reactivate` — Re-enable a disabled login
+- 🔒 `GET /api/v1/guardianships/me/history` — People released at majority (minimal history, Phase 4)
+- 🔒 `POST /api/v1/guardianships/me/released/{dependentId}/adult-claim-code` — A former guardian issues an access code for a released adult (14 days)
 - 🔒 `GET /api/v1/guardianships/relationship-types` — Relationships a guardian may declare to a minor
 - 🔒 `POST /api/v1/users/me/guardian-link-codes` — A teen without a guardian issues a link code for an adult (72h)
 - 🔒 `POST /api/v1/users/me/guardian-links/{guardianshipId}/revoke` — The teen removes a link that is still pending
+- 🔒 `POST /api/v1/users/me/release/email` — A released adult without an email adds one
 - 🔒 `GET /api/v1/users/me/supervision` — What the teen sees about their own supervision
 
 ---
@@ -1149,15 +1170,22 @@ generated: true
 
 - 🔒 `GET /api/v1/clubs/{clubId}/sections/{sectionId}/members/insurance` — Listar seguros de miembros por sección
 - 🔒 `PATCH /api/v1/insurance/{insuranceId}` — Actualizar seguro
-- 🔒 `GET /api/v1/insurance/cycles` — Listar ciclos de seguro del Campo Local activo
-- 🔒 `POST /api/v1/insurance/cycles` — Crear ciclo de seguro para el Campo Local activo
-- 🔒 `PATCH /api/v1/insurance/cycles/{cycleConfigId}` — Actualizar ciclo de seguro del Campo Local activo
+- 🔒 `GET /api/v1/insurance/cycles` `?local_field_id?` — Listar ciclos de seguro del Campo Local activo
+- 🔒 `POST /api/v1/insurance/cycles` `?local_field_id?` — Crear ciclo de seguro para el Campo Local activo
+- 🔒 `PATCH /api/v1/insurance/cycles/{cycleConfigId}` `?local_field_id?` — Actualizar ciclo de seguro del Campo Local activo
 - 🔒 `GET /api/v1/insurance/expiring` `?days_ahead?&local_field_id?` — Listar seguros próximos a vencer
-- 🔒 `GET /api/v1/insurance/products` — Listar productos de seguro del Campo Local activo
-- 🔒 `POST /api/v1/insurance/products` — Crear producto de seguro para el Campo Local activo
-- 🔒 `PATCH /api/v1/insurance/products/{productId}` — Actualizar producto de seguro del Campo Local activo
+- 🔒 `GET /api/v1/insurance/products` `?local_field_id?` — Listar productos de seguro del Campo Local activo
+- 🔒 `POST /api/v1/insurance/products` `?local_field_id?` — Crear producto de seguro para el Campo Local activo
+- 🔒 `PATCH /api/v1/insurance/products/{productId}` `?local_field_id?` — Actualizar producto de seguro del Campo Local activo
 - 🔒 `GET /api/v1/users/{memberId}/insurance` — Obtener seguro activo del miembro
 - 🔒 `POST /api/v1/users/{memberId}/insurance` — Crear seguro para un miembro
+
+---
+
+## insurance coverage
+
+- 🔒 `GET /api/v1/club-sections/{sectionId}/insurance/free-coverages` — Seguros libres: coberturas vigentes de la sección cuyo titular ya no es miembro/directiva del club (reasignables directamente)
+- 🔒 `GET /api/v1/club-sections/{sectionId}/insurance/overview` — Resumen anual de seguros de la sección: ciclo, conteos y estado por persona (miembros y directiva)
 
 ---
 
@@ -1227,7 +1255,7 @@ generated: true
 - 🔒 `GET /api/v1/districts/{districtId}/investiture-pastors` — Listar los pastores asignados al distrito. Cada cupo activo puede autorizar.
 - 🔒 `POST /api/v1/districts/{districtId}/investiture-pastors` — Asignar un pastor al distrito. No autoriza investiduras por sí mismo ni usa el pipeline anterior.
 - 🔒 `DELETE /api/v1/districts/{districtId}/investiture-pastors/{userId}` — Quitar la asignación de un pastor. Libera el cupo. No inviste ni rechaza.
-- 🔒 `GET /api/v1/investiture-pastor-candidates` `?q&districtId?` — Buscar candidatos a pastor por nombre o correo (mínimo 3 caracteres y 2 por palabra, hasta 20). Solo quien puede asignar: director y asistente de Campo o de unión. Devuelve únicamente pastores de su Campo (o de los Campos de su unión). Con `districtId` solo devuelve pastores del Campo de ese distrito.
+- 🔒 `GET /api/v1/investiture-pastor-candidates` `?q&districtId?` — Buscar candidatos a pastor por nombre o correo (mínimo 3 caracteres y 2 por palabra, hasta 20). Solo quien puede asignar: director y asistente de Campo. Devuelve únicamente pastores de su Campo. Con `districtId` solo devuelve pastores del Campo de ese distrito.
 - 🔒 `GET /api/v1/investiture-pastor-quota` — Leer el cupo global de pastores por distrito. Sin fila, el valor es 2 y no se inserta.
 - 🔒 `PATCH /api/v1/investiture-pastor-quota` — Cambiar el cupo global. Solo super-admin. El mismo tope vale para todos los distritos.
 
@@ -1241,7 +1269,7 @@ generated: true
 - 🔒 `GET /api/v1/club-sections/{sectionId}/investiture-requests/presentation-context` `?ecclesiastical_year_id` — Contexto para presentar personas a investidura: candidatos, motivos de bloqueo y ventana. Solo informativo; no escribe.
 - 🔒 `GET /api/v1/club-sections/{sectionId}/investiture-yearbook` — Anuario de inscripciones por clase y año de esa sección. No es un aviso.
 - 🔒 `GET /api/v1/investiture-history` — Historial de investidura de quien consulta. Un cierre de año no usa el texto de falta de requisitos.
-- 🔒 `GET /api/v1/investiture-requests` `?ecclesiastical_year_id` — Solicitudes con pendientes que este pastor o Campo puede autorizar.
+- 🔒 `GET /api/v1/investiture-requests` `?ecclesiastical_year_id&include_resolved?` — Solicitudes con pendientes que este pastor o Campo puede autorizar. Con include_resolved=true añade las del mismo alcance cuyas personas ya están todas resueltas. Cada item trae invested_count y rejected_count.
 - 🔒 `GET /api/v1/investiture-requests/{requestId}` — Leer una solicitud para autorizarla. Incluye investidos y rechazados.
 - 🔒 `PATCH /api/v1/investiture-requests/{requestId}/dates` — Aplicar una fecha válida a los pendientes seleccionados. No toca al resto.
 - 🔒 `POST /api/v1/investiture-requests/{requestId}/people` — Agregar personas a una solicitud. La fecha nueva no reescribe a quienes ya estaban.
@@ -1262,12 +1290,6 @@ generated: true
 - 🔓 `GET /api/v1/legal/current` — Current legal document versions
 - 🔒 `GET /api/v1/users/me/legal-acceptance` — Legal acceptance status of the current user
 - 🔒 `POST /api/v1/users/me/legal-acceptance` — Accept the current legal documents
-
----
-
-## legal-representatives
-
-- 🔒 `GET /api/v1/users/{userId}/legal-representative` — Obtener representante legal del usuario
 
 ---
 
@@ -1441,12 +1463,10 @@ generated: true
 
 - 🔒 `GET /api/v1/admin/quarterly-reports` `?divisionId?&unionId?&localFieldId?&clubId?&year?&quarter?&status?&page?&limit?` — Listar informes trimestrales (admin)
 - 🔒 `GET /api/v1/admin/quarterly-reports/{id}` — Obtener informe trimestral por ID (admin)
-- 🔒 `PATCH /api/v1/admin/quarterly-reports/{id}` — Actualizar datos manuales del informe trimestral (admin)
-- 🔒 `POST /api/v1/admin/quarterly-reports/{id}/finalize` — Finalizar informe trimestral (admin)
 - 🔒 `GET /api/v1/admin/quarterly-reports/{id}/pdf` — Descargar PDF del informe trimestral (admin). Nombre: informe-trimestral-{club}-{tipo}-{trimestre}-{año}.pdf
-- 🔒 `POST /api/v1/admin/quarterly-reports/{id}/regenerate` — Regenerar datos calculados del informe trimestral (admin)
-- 🔒 `POST /api/v1/admin/quarterly-reports/generate` — Generar el informe trimestral de un club y periodo (admin). Crea el borrador si no existe y recalcula los datos si sigue en borrador; uno finalizado se devuelve sin cambios
-- 🔒 `GET /api/v1/clubs/{clubId}/quarterly-reports` `?year?` — Listar informes trimestrales de un club (usuario)
+- 🔒 `POST /api/v1/admin/quarterly-reports/{id}/regenerate` — Recalcular el informe (admin global: super-admin y admin). Funciona también sobre uno finalizado y conserva su estado
+- 🔒 `POST /api/v1/admin/quarterly-reports/generate` — Generar el informe trimestral de un club y periodo (admin). Crea el informe si no existe; en borrador se recalcula en vivo, y si el periodo ya pasó la gracia se crea congelado (finalizado). Uno finalizado se devuelve sin cambios
+- 🔒 `GET /api/v1/clubs/{clubId}/quarterly-reports` `?year` — Listar informes trimestrales de un club (usuario)
 - 🔒 `GET /api/v1/clubs/{clubId}/quarterly-reports/{id}` — Obtener informe trimestral por ID (usuario)
 - 🔒 `GET /api/v1/clubs/{clubId}/quarterly-reports/{id}/pdf` — Descargar PDF del informe trimestral (usuario). Nombre: informe-trimestral-{club}-{tipo}-{trimestre}-{año}.pdf
 
@@ -1484,12 +1504,13 @@ generated: true
 - 🔒 `POST /api/v1/admin/rbac/roles/{id}/permissions` — Asignar permisos a un rol
 - 🔒 `PUT /api/v1/admin/rbac/roles/{id}/permissions` — Sincronizar permisos de un rol (reemplaza todos)
 - 🔒 `DELETE /api/v1/admin/rbac/roles/{id}/permissions/{permissionId}` — Remover un permiso de un rol
+- 🔒 `GET /api/v1/admin/rbac/roles/{id}/usage` — Uso de un rol: usuarios con asignación activa
 - 🔒 `GET /api/v1/admin/rbac/users/{userId}/permissions` — Listar permisos directos de un usuario
 - 🔒 `POST /api/v1/admin/rbac/users/{userId}/permissions` — Asignar un permiso directo a un usuario
 - 🔒 `DELETE /api/v1/admin/rbac/users/{userId}/permissions/{permissionId}` — Remover un permiso directo de un usuario
 - 🔒 `GET /api/v1/admin/rbac/users/{userId}/roles` — Listar roles asignados a un usuario
-- 🔒 `POST /api/v1/admin/rbac/users/{userId}/roles` — Asignar un rol a un usuario
-- 🔒 `DELETE /api/v1/admin/rbac/users/{userId}/roles/{roleId}` — Remover un rol de un usuario
+- 🔒 `POST /api/v1/admin/rbac/users/{userId}/roles` — Asignar un rol global a un usuario
+- 🔒 `DELETE /api/v1/admin/rbac/users/{userId}/roles/{roleId}` — Revocar un rol global de un usuario
 
 ---
 
@@ -1573,6 +1594,25 @@ generated: true
 
 ---
 
+## service-credentials
+
+- 🔒 `GET /api/v1/service-credentials/review` `?status?&search?&page?&limit?` — Bandeja de constancias de consejería en mi alcance
+- 🔒 `GET /api/v1/service-credentials/review/{id}` — Detalle de una constancia con URL firmada del archivo (900 s)
+- 🔒 `POST /api/v1/service-credentials/review/{id}/approve` — Aprobar una constancia (una aprobación basta)
+- 🔒 `POST /api/v1/service-credentials/review/{id}/reject` — Rechazar una constancia con motivo
+- 🔒 `GET /api/v1/users/me/service-credentials` — Mis constancias de consejería activas, nuevas primero
+- 🔒 `POST /api/v1/users/me/service-credentials` — Registrar una constancia y obtener la URL firmada de subida
+- 🔒 `DELETE /api/v1/users/me/service-credentials/{id}` — Retirar una constancia que no está aprobada
+- 🔒 `POST /api/v1/users/me/service-credentials/{id}/confirm` — Confirmar que el archivo ya se subió
+
+---
+
+## supervision
+
+- 🔒 `GET /api/v1/supervision/pending-counts` — Pendientes de supervisión territorial para el hub de la app
+
+---
+
 ## support
 
 - 🔒 `POST /api/v1/support/reports` — Create a new support report
@@ -1617,9 +1657,9 @@ generated: true
 - 🔒 `GET /api/v1/users/{userId}/classes` `?yearId?` — Obtener inscripciones del usuario
 - 🔒 `GET /api/v1/users/{userId}/classes/{classId}/progress` `?enrollmentId?` — Obtener progreso del usuario en una clase
 - 🔒 `PATCH /api/v1/users/{userId}/classes/{classId}/progress` — Actualizar progreso de sección
-- 🔒 `POST /api/v1/users/{userId}/classes/{classId}/sections/{sectionId}/files` `?enrollmentId?` — Upload evidence file for a class section
-- 🔒 `DELETE /api/v1/users/{userId}/classes/{classId}/sections/{sectionId}/files/{fileId}` `?enrollmentId?` — Delete evidence file for a class section
-- 🔒 `POST /api/v1/users/{userId}/classes/{classId}/sections/{sectionId}/submit` `?enrollmentId?` — Submit a class section for validation
+- 🔒 `POST /api/v1/users/{userId}/classes/{classId}/sections/{moduleSectionId}/files` `?enrollmentId?` — Upload evidence file for a class section
+- 🔒 `DELETE /api/v1/users/{userId}/classes/{classId}/sections/{moduleSectionId}/files/{fileId}` `?enrollmentId?` — Delete evidence file for a class section
+- 🔒 `POST /api/v1/users/{userId}/classes/{classId}/sections/{moduleSectionId}/submit` `?enrollmentId?` — Submit a class section for validation
 - 🔒 `POST /api/v1/users/{userId}/classes/enroll` — Inscribir usuario en clase
 
 ---
