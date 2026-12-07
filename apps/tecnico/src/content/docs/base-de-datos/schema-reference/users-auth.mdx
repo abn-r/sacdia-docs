@@ -35,8 +35,8 @@ Tabla principal de usuarios del sistema.
 | `local_field_id` | INT | Campo local | FK → local_fields, NULL |
 | `user_image` | TEXT | URL de foto de perfil | NULL |
 | `email_verified` | BOOLEAN | Email verificado (gestionado por Better Auth) | DEFAULT false |
-| `access_app` | BOOLEAN | Acceso a app movil | DEFAULT true |
-| `access_panel` | BOOLEAN | Acceso a panel admin | DEFAULT false |
+| `access_app` | BOOLEAN | Sin efecto: no controla la entrada a la app (R5-05) | DEFAULT true |
+| `access_panel` | BOOLEAN | No controla la entrada al panel (la decide `admin_panel.access`, rol global distinto de `user`); solo la lee el resolvedor de edad desconocida | DEFAULT false |
 | `active` | BOOLEAN | Usuario activo | DEFAULT true |
 | `created_at` | TIMESTAMPTZ | Fecha de creacion | DEFAULT NOW() |
 | `modified_at` | TIMESTAMPTZ | Ultima actualizacion | DEFAULT NOW(), @updatedAt |
