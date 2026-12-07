@@ -7,7 +7,7 @@ module: api
 status: published
 owners:
   - "Auto-generated"
-lastReviewedAt: 2026-12-02
+lastReviewedAt: 2026-12-07
 generated: true
 ---
 
@@ -25,10 +25,10 @@ generated: true
 | Metrica | Valor |
 | --- | --- |
 | API version | `2.2.0` |
-| Total endpoints | **966** |
-| Autenticados (Bearer) | 924 |
+| Total endpoints | **969** |
+| Autenticados (Bearer) | 927 |
 | Tags / modulos | 118 |
-| Generado | 2026-12-02 |
+| Generado | 2026-12-07 |
 | Spec fuente | `sacdia-backend/sacdia-api-spec.json` |
 
 > Esta pagina se regenera desde el OpenAPI spec del backend. Si ves drift contra el codigo, regenera con `pnpm sync:endpoints`. La autoridad final es `SwaggerModule.createDocument` corriendo sobre el codigo NestJS.
@@ -38,7 +38,7 @@ generated: true
 - [auth](#auth) — 22 endpoints
 - [users](#users) — 14 endpoints
 - [admin](#admin) — 4 endpoints
-- [clubs](#clubs) — 23 endpoints
+- [clubs](#clubs) — 24 endpoints
 - [Achievements](#achievements) — 4 endpoints
 - [activities](#activities) — 16 endpoints
 - [Admin - Achievements](#admin-achievements) — 12 endpoints
@@ -124,7 +124,7 @@ generated: true
 - [Member Rankings](#member-rankings) — 4 endpoints
 - [member-of-month](#member-of-month) — 4 endpoints
 - [membership-requests](#membership-requests) — 6 endpoints
-- [monthly-reports](#monthly-reports) — 10 endpoints
+- [monthly-reports](#monthly-reports) — 12 endpoints
 - [Notifications](#notifications) — 10 endpoints
 - [OAuth](#oauth) — 3 endpoints
 - [payment obligations](#payment-obligations) — 1 endpoints
@@ -212,14 +212,15 @@ generated: true
 
 ## clubs
 
-- 🔒 `GET /api/v1/clubs` `?localFieldId?&districtId?&churchId?&active?&search?&page?&limit?` — Listar clubs
+- 🔒 `GET /api/v1/clubs` `?localFieldId?&districtId?&churchId?&active?&search?&page?&limit?&scope?` — Listar clubs
 - 🔒 `POST /api/v1/clubs` — Crear nuevo club
 - 🔒 `GET /api/v1/clubs/{clubId}` — Obtener club por ID
 - 🔒 `PATCH /api/v1/clubs/{clubId}` — Actualizar club (dirección o secretaría de la sección activa)
-- 🔒 `DELETE /api/v1/clubs/{clubId}` — Desactivar club (requiere rol director)
+- 🔒 `DELETE /api/v1/clubs/{clubId}` — Desactivar club (super-admin o campo local del club)
 - 🔒 `GET /api/v1/clubs/{clubId}/history` `?limit?&cursor?` — Historial de auditoría del club
 - 🔒 `GET /api/v1/clubs/{clubId}/leadership` — Liderazgo del club
 - 🔒 `GET /api/v1/clubs/{clubId}/overview` — Resumen agregado del club
+- 🔒 `POST /api/v1/clubs/{clubId}/reactivate` — Reactivar club (super-admin o campo local del club)
 - 🔒 `GET /api/v1/clubs/{clubId}/sections` `?includeInactive?` — Obtener secciones del club
 - 🔒 `POST /api/v1/clubs/{clubId}/sections` — Crear sección de club (requiere director o deputy director)
 - 🔒 `GET /api/v1/clubs/{clubId}/sections/{sectionId}` — Obtener sección por ID
@@ -1393,6 +1394,8 @@ generated: true
 
 ## monthly-reports
 
+- 🔒 `GET /api/v1/clubs/{clubId}/monthly-reports` — Listar secciones e informes mensuales de un club
+- 🔒 `GET /api/v1/clubs/{clubId}/monthly-reports/{reportId}/pdf` — Descargar PDF de un informe mensual del club
 - 🔒 `POST /api/v1/monthly-reports/{enrollmentId}` `?month&year` — Obtener o crear borrador de informe mensual
 - 🔒 `GET /api/v1/monthly-reports/{reportId}` — Obtener informe mensual
 - 🔒 `POST /api/v1/monthly-reports/{reportId}/generate` — Generar informe (congelar datos)
