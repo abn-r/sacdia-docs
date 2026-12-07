@@ -7,7 +7,7 @@ module: users
 status: published
 owners:
   - documentation
-lastReviewedAt: 2026-08-24
+lastReviewedAt: 2026-12-07
 ---
 
 Revisa la información disponible de una persona desde `/dashboard/users/:userId`. Este manual cubre el detalle; el listado, alta e importación se documentan en [Administración de usuarios](/clubes/usuarios/).
@@ -32,7 +32,7 @@ El cargo no sustituye al permiso y la presencia visual de un bloque no garantiza
 
 1. En [Administración de usuarios](/clubes/usuarios/), selecciona una persona.
 2. Revisa identidad, ubicación, trayectoria y el resumen de acceso antes de iniciar un cambio.
-3. Abre **Roles y acceso** para consultar las asignaciones globales y el estado de acceso a aplicación, panel y cuenta.
+3. Abre **Roles y acceso** para consultar las asignaciones globales y el interruptor **Cuenta activa**. Desactivar la cuenta impide entrar a la app y al panel; no hay interruptores aparte para la app ni para el panel. La entrada al panel depende de tener un rol global distinto de `user`.
 4. Abre **Seguridad** o **Sesiones** solo para el caso que debas atender y confirma el resultado del servicio antes de repetir una acción.
 
 ## Roles globales
@@ -83,4 +83,4 @@ El detalle muestra la información permitida para tu cuenta. En el panel de role
 
 ## Fuente de verificación
 
-Manual contrastado el 2026-08-24 con `/dashboard/users/[userId]`, `UserRolesPanel`, `MfaTab`, `SessionsTab`, `UserAccessToggles` y los endpoints administrativos de RBAC.
+Manual contrastado el 2026-12-07 con `/dashboard/users/[userId]`, `UserRolesPanel`, `MfaTab`, `SessionsTab`, `UserAccessToggles` y los endpoints administrativos de RBAC.

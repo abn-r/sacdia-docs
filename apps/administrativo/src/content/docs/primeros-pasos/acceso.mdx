@@ -7,7 +7,7 @@ module: login
 status: published
 owners:
   - documentation
-lastReviewedAt: 2026-08-20
+lastReviewedAt: 2026-12-07
 ---
 
 Iniciar y cerrar una sesión administrativa protegida por permisos y acceso al panel.
@@ -18,7 +18,8 @@ Al terminar este recorrido, podrás iniciar y cerrar una sesión administrativa 
 
 ## Acceso requerido
 
-- access_panel=true y permisos RBAC para cada módulo
+- Cuenta activa y un rol global distinto de `user` (capacidad `admin_panel.access`). Un cargo de club por sí solo no da entrada.
+- Permisos RBAC para cada módulo.
 
 El panel oculta opciones sin permiso efectivo. Ver una guía no concede acceso ni reemplaza la autorización del backend.
 
@@ -67,4 +68,4 @@ El panel abre el tablero; si el usuario no tiene acceso al panel, la sesión no 
 
 ## Fuente de verificación
 
-Manual contrastado el 2026-08-20 con las rutas, componentes, permisos de navegación y documentación canónica del módulo `login`.
+Manual contrastado el 2026-12-07 con las rutas, componentes, permisos de navegación y documentación canónica del módulo `login`. La entrada al panel la decide el rol global, no la bandera `access_panel`.
