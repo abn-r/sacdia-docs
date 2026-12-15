@@ -7,7 +7,7 @@ module: database
 status: published
 owners:
   - "Auto-generated"
-lastReviewedAt: 2026-12-02
+lastReviewedAt: 2026-12-15
 generated: true
 ---
 
@@ -22,10 +22,10 @@ generated: true
 
 | Metrica | Valor |
 | --- | --- |
-| Total modelos | **267** |
+| Total modelos | **270** |
 | Total enums | 83 |
-| Total campos | 4276 |
-| Generado | 2026-12-02 |
+| Total campos | 4351 |
+| Generado | 2026-12-15 |
 | Fuente | `sacdia-backend/prisma/schema.prisma` |
 
 > Las paginas por dominio (`users-auth.mdx`, `clubs.mdx`, etc.) son prosa manual. Esta pagina es el listado plano y siempre fresco.
@@ -50,7 +50,7 @@ generated: true
 - [notifications](#notifications) — 3 modelos
 - [audit](#audit) — 1 modelos
 - [i18n](#i18n) — 3 modelos
-- [otros](#otros) — 127 modelos
+- [otros](#otros) — 130 modelos
 
 ---
 
@@ -147,6 +147,7 @@ generated: true
 - `evidence_files_uploaded` → `evidence_files` (many)
 - `finances` → `finances` (many)
 - `finances_modified` → `finances` (many)
+- `finance_post_closing_changes` → `finance_post_closing_changes` (many)
 - `finance_evidence_uploaded` → `finance_evidence_files` (many)
 - `assignments_folders` → `folder_assignments` (many)
 - `evidence_files_submitted` → `folders_section_records` (many)
@@ -198,6 +199,9 @@ generated: true
 - `monthly_reports_submitted` → `monthly_reports` (many)
 - `quarterly_reports_finalized` → `quarterly_reports` (many)
 - `annual_reports_finalized` → `annual_reports` (many)
+- `quarterly_reports_recalculated` → `quarterly_reports` (many)
+- `annual_reports_recalculated` → `annual_reports` (many)
+- `member_of_month_evaluations` → `member_of_month_evaluations` (many)
 - `transfer_requests_made` → `club_transfer_requests` (many)
 - `transfer_requests_reviewed` → `club_transfer_requests` (many)
 - `assignment_requests_target` → `role_assignment_requests` (many)
@@ -240,6 +244,7 @@ generated: true
 - `material_orders_validated` → `MaterialOrder` (many)
 - `material_orders_delivered` → `MaterialOrder` (many)
 - `material_orders_cancelled` → `MaterialOrder` (many)
+- `material_orders_refund_done` → `MaterialOrder` (many)
 - `material_comprobantes_uploaded` → `MaterialComprobante` (many)
 - `material_comprobantes_validated` → `MaterialComprobante` (many)
 - `material_config_updated` → `MaterialConfig` (many)
@@ -726,6 +731,7 @@ generated: true
 - `transfer_requests_to` → `club_transfer_requests` (many)
 - `role_assignment_requests` → `role_assignment_requests` (many)
 - `member_of_month` → `member_of_month` (many)
+- `member_of_month_evaluations` → `member_of_month_evaluations` (many)
 - `enrollment_rankings` → `EnrollmentRanking` (many)
 - `section_rankings` → `SectionRanking` (many)
 - `material_orders` → `MaterialOrder` (many)
@@ -744,6 +750,8 @@ generated: true
 - `camporee_orders` → `camporee_orders` (many)
 - `camporee_supply_plans` → `camporee_supply_plans` (many)
 - `camporee_supply_payment_docs` → `camporee_supply_payment_docs` (many)
+- `quarterly_reports` → `quarterly_reports` (many)
+- `annual_reports` → `annual_reports` (many)
 
 **Bloque**:
 - `@@unique([main_club_id, club_type_id])`
@@ -846,6 +854,7 @@ generated: true
 - `club_year_transitions` → `club_year_transitions` (many)
 - `guardianships_custodian` → `guardianships` (many)
 - `annual_ranking_progress_snapshots` → `annual_ranking_progress_snapshots` (many)
+- `finance_post_closing_changes` → `finance_post_closing_changes` (many)
 
 **Bloque**:
 - `@@index([local_field_id], map: "idx_clubs_local_field_id")`
@@ -886,6 +895,7 @@ generated: true
 - `annual_ranking_configs` → `annual_ranking_configs` (many)
 - `user_achievements` → `user_achievements` (many)
 - `annual_reports` → `annual_reports` (many)
+- `quarterly_reports` → `quarterly_reports` (many)
 - `enrollment_rankings` → `EnrollmentRanking` (many)
 - `section_rankings` → `SectionRanking` (many)
 - `enrollment_ranking_weights` → `EnrollmentRankingWeight` (many)
@@ -894,6 +904,8 @@ generated: true
 - `institutional_certificate_requests` → `institutional_certificate_requests` (many)
 - `local_field_class_thresholds` → `local_field_class_thresholds` (many)
 - `local_field_investiture_windows` → `local_field_investiture_windows` (many)
+- `year_end_closure` → `year_end_closures`
+- `year_end_closures_activated` → `year_end_closures` (many)
 
 **Bloque**:
 - `@@index([start_date, end_date], map: "idx_ecclesiastical_years_date_range")`
@@ -3614,6 +3626,7 @@ generated: true
 - `modified_by` → `users`
 - `finances_categories` → `finances_categories`
 - `evidence_files` → `finance_evidence_files` (many)
+- `post_closing_changes` → `finance_post_closing_changes` (many)
 
 **Bloque**:
 - `@@index([club_section_id], map: "idx_finances_club_section_id")`
@@ -4359,11 +4372,14 @@ generated: true
 | --- | --- | --- |
 | `annual_report_id` | `Int` | PK |
 | `club_id` | `Int` | — |
+| `club_section_id` | `Int` | — |
 | `ecclesiastical_year_id` | `Int` | — |
 | `status` | `String` | — |
 | `auto_generated_at` | `DateTime` | optional |
 | `finalized_at` | `DateTime` | optional |
 | `finalized_by` | `String` | optional |
+| `recalculated_at` | `DateTime` | optional |
+| `recalculated_by` | `String` | optional |
 | `manual_data` | `Json` | optional |
 | `computed_data` | `Json` | optional |
 | `pdf_url` | `String` | optional |
@@ -4372,11 +4388,14 @@ generated: true
 
 **Relaciones**:
 - `club` → `clubs`
+- `club_section` → `club_sections`
 - `ecclesiastical_year` → `ecclesiastical_years`
 - `finalized_by_user` → `users`
+- `recalculated_by_user` → `users`
 
 **Bloque**:
-- `@@unique([club_id, ecclesiastical_year_id])`
+- `@@unique([club_section_id, ecclesiastical_year_id])`
+- `@@index([club_id, ecclesiastical_year_id], map: "idx_annual_reports_club_year")`
 - `@@index([status], map: "idx_annual_reports_status")`
 
 ### `authorization_context_versions`
@@ -5624,8 +5643,11 @@ generated: true
 | `issued_by_id` | `String` | — |
 | `approved_by_id` | `String` | optional |
 | `approved_at` | `DateTime` | optional |
+| `proof_submitted_at` | `DateTime` | optional |
+| `rejected_at` | `DateTime` | optional |
 | `cancelled_by_id` | `String` | optional |
 | `cancelled_at` | `DateTime` | optional |
+| `cancel_reason` | `String` | optional |
 | `expired_at` | `DateTime` | optional |
 | `idempotency_key` | `String` | optional |
 | `created_at` | `DateTime` | — |
@@ -5644,6 +5666,7 @@ generated: true
 - `@@unique([issued_by_id, idempotency_key], map: "uq_field_payment_orders_idempotency")`
 - `@@index([local_field_id, status], map: "idx_field_payment_orders_lf_status")`
 - `@@index([club_section_id, status], map: "idx_field_payment_orders_section_status")`
+- `@@index([club_id, status], map: "idx_field_payment_orders_club_status")`
 - `@@index([union_camporee_id], map: "idx_field_payment_orders_union_camporee")`
 
 ### `finance_evidence_files`
@@ -5667,6 +5690,34 @@ generated: true
 **Bloque**:
 - `@@index([finance_id], map: "idx_finance_evidence_files_finance")`
 - `@@index([uploaded_by_id], map: "idx_finance_evidence_files_uploaded_by")`
+
+### `finance_post_closing_changes`
+
+| Campo | Tipo | Notas |
+| --- | --- | --- |
+| `finance_post_closing_change_id` | `BigInt` | PK |
+| `finance_id` | `Int` | — |
+| `club_id` | `Int` | — |
+| `club_section_id` | `Int` | optional |
+| `action` | `String` | — |
+| `from_year` | `Int` | — |
+| `from_month` | `Int` | — |
+| `to_year` | `Int` | — |
+| `to_month` | `Int` | — |
+| `closed_periods` | `Json` | — |
+| `note` | `String` | — |
+| `changes` | `Json` | — |
+| `actor_user_id` | `String` | — |
+| `created_at` | `DateTime` | — |
+
+**Relaciones**:
+- `finance` → `finances`
+- `club` → `clubs`
+- `actor` → `users`
+
+**Bloque**:
+- `@@index([finance_id, created_at(sort: Desc)], map: "idx_finance_post_closing_changes_finance")`
+- `@@index([club_id, created_at(sort: Desc)], map: "idx_finance_post_closing_changes_club")`
 
 ### `FinancePeriodClosing`
 
@@ -6664,6 +6715,7 @@ generated: true
 | `account_holder` | `String` | optional |
 | `envio_centavos_default` | `Int` | — |
 | `pickup_address` | `String` | optional |
+| `use_own_account` | `Boolean` | — |
 | `delivery_options` | `Json` | — |
 | `updated_by` | `String` | optional |
 | `updated_at` | `DateTime` | — |
@@ -6720,6 +6772,9 @@ generated: true
 | `delivered_at` | `DateTime` | optional |
 | `cancelled_at` | `DateTime` | optional |
 | `updated_at` | `DateTime` | — |
+| `step_since` | `DateTime` | — |
+| `refund_done_at` | `DateTime` | optional |
+| `refund_done_by` | `String` | optional |
 
 **Enums**:
 - `estado`: `MaterialOrderEstado`
@@ -6733,6 +6788,7 @@ generated: true
 - `validator` → `users`
 - `deliverer` → `users`
 - `canceller` → `users`
+- `refund_doer` → `users`
 - `lines` → `MaterialOrderLine` (many)
 - `comprobantes` → `MaterialComprobante` (many)
 
@@ -6742,6 +6798,7 @@ generated: true
 - `@@index([estado, created_at(sort: Desc)], map: "idx_material_orders_estado_created")`
 - `@@index([club_section_id, estado], map: "idx_material_orders_section_estado")`
 - `@@index([created_by, created_at(sort: Desc)], map: "idx_material_orders_created_by")`
+- `@@index([local_field_id, estado, step_since], map: "idx_material_orders_lf_estado_step")`
 - `@@map("material_orders")`
 
 ### `MaterialOrderLine`
@@ -6858,6 +6915,28 @@ generated: true
 - `@@index([club_section_id, month, year], map: "idx_member_of_month_section_period")`
 - `@@map("member_of_month")`
 
+### `member_of_month_evaluations`
+
+| Campo | Tipo | Notas |
+| --- | --- | --- |
+| `member_of_month_evaluation_id` | `Int` | PK |
+| `club_section_id` | `Int` | — |
+| `year` | `Int` | — |
+| `month` | `Int` | — |
+| `evaluated_at` | `DateTime` | — |
+| `source` | `String` | — |
+| `evaluated_by` | `String` | optional |
+| `winners_count` | `Int` | — |
+| `top_points` | `Int` | optional |
+
+**Relaciones**:
+- `club_section` → `club_sections`
+- `evaluator` → `users`
+
+**Bloque**:
+- `@@unique([club_section_id, year, month])`
+- `@@index([year, month], map: "idx_member_of_month_evaluations_period")`
+
 ### `monthly_report_manual_data`
 
 | Campo | Tipo | Notas |
@@ -6908,6 +6987,7 @@ generated: true
 | `pdf_sha256` | `String` | optional |
 | `pdf_generated_at` | `DateTime` | optional |
 | `pdf_template_version` | `String` | optional |
+| `delivered_via` | `String` | optional |
 | `created_at` | `DateTime` | — |
 | `modified_at` | `DateTime` | — |
 
@@ -6929,12 +7009,16 @@ generated: true
 | --- | --- | --- |
 | `quarterly_report_id` | `Int` | PK |
 | `club_id` | `Int` | — |
+| `club_section_id` | `Int` | — |
+| `ecclesiastical_year_id` | `Int` | — |
 | `year` | `Int` | — |
 | `quarter` | `Int` | — |
 | `status` | `String` | — |
 | `auto_generated_at` | `DateTime` | optional |
 | `finalized_at` | `DateTime` | optional |
 | `finalized_by` | `String` | optional |
+| `recalculated_at` | `DateTime` | optional |
+| `recalculated_by` | `String` | optional |
 | `manual_data` | `Json` | optional |
 | `computed_data` | `Json` | optional |
 | `pdf_url` | `String` | optional |
@@ -6943,11 +7027,15 @@ generated: true
 
 **Relaciones**:
 - `club` → `clubs`
+- `club_section` → `club_sections`
+- `ecclesiastical_year` → `ecclesiastical_years`
 - `finalized_by_user` → `users`
+- `recalculated_by_user` → `users`
 
 **Bloque**:
-- `@@unique([club_id, year, quarter])`
-- `@@index([year, quarter], map: "idx_quarterly_reports_year_quarter")`
+- `@@unique([club_section_id, ecclesiastical_year_id, quarter])`
+- `@@index([club_id, ecclesiastical_year_id, quarter], map: "idx_quarterly_reports_club_eyear_quarter")`
+- `@@index([ecclesiastical_year_id, quarter], map: "idx_quarterly_reports_eyear_quarter")`
 - `@@index([status], map: "idx_quarterly_reports_status")`
 
 ### `ranking_tiers`
@@ -7491,6 +7579,29 @@ generated: true
 - `@@index([unit_id], map: "idx_weekly_records_unit_id")`
 - `@@index([user_id, year, week], map: "idx_weekly_records_user_year_week")`
 
+### `year_end_closures`
+
+| Campo | Tipo | Notas |
+| --- | --- | --- |
+| `year_id` | `Int` | PK |
+| `status` | `String` | — |
+| `actor_kind` | `String` | — |
+| `started_at` | `DateTime` | — |
+| `finished_at` | `DateTime` | optional |
+| `steps` | `Json` | — |
+| `totals` | `Json` | optional |
+| `next_year_id` | `Int` | optional |
+| `next_year_activated_at` | `DateTime` | optional |
+| `created_at` | `DateTime` | — |
+| `modified_at` | `DateTime` | — |
+
+**Relaciones**:
+- `year` → `ecclesiastical_years`
+- `next_year` → `ecclesiastical_years`
+
+**Bloque**:
+- `@@index([status], map: "idx_year_end_closures_status")`
+
 
 ---
 
@@ -7525,6 +7636,7 @@ generated: true
 - `PREAPPROVED_LF`
 - `VALIDATED`
 - `REJECTED`
+- `CLOSED_YEAR`
 
 ### `award_tier_enum`
 
